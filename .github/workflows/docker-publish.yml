@@ -2,7 +2,9 @@ name: Docker
 
 on:
   push:
-    branches: [ "main" ]
+    # `cfs-verify` is a throwaway branch for building a fork image to verify the
+    # cfs module against a live printer. Not for merge; do not include in the PR.
+    branches: [ "main", "cfs-verify" ]
     tags: [ 'v*.*.*' ]
 
 concurrency:
